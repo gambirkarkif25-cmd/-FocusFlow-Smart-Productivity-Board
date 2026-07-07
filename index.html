@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Smart Productivity Board</p>
+        <h1>FocusFlow</h1>
+        <p class="subtitle">Plan your day, track your progress, and finish tasks with focus.</p>
+      </div>
+
+      <button id="themeBtn" class="theme-btn" type="button">🌙</button>
+    </section>
+
+    <section class="dashboard">
+      <div class="stat-card">
+        <span>Total Tasks</span>
+        <strong id="totalTasks">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>Completed</span>
+        <strong id="completedTasks">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>High Priority</span>
+        <strong id="highPriorityTasks">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>Overdue</span>
+        <strong id="overdueTasks">0</strong>
+      </div>
+    </section>
+
+    <section class="progress-box">
+      <div class="progress-text">
+        <span>Progress</span>
+        <strong id="progressPercent">0%</strong>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill"></div>
+      </div>
+    </section>
+
+    <section class="task-panel">
+      <form id="taskForm" class="task-form">
+        <input id="taskInput" type="text" placeholder="What do you need to do?" required />
+
+        <select id="categoryInput">
+          <option value="Study">Study</option>
+          <option value="Work">Work</option>
+          <option value="Personal">Personal</option>
+          <option value="Project">Project</option>
+        </select>
+
+        <select id="priorityInput">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+        </select>
+
+        <input id="dateInput" type="date" />
+
+        <button type="submit">Add Task</button>
+      </form>
+
+      <div class="tools">
+        <input id="searchInput" type="text" placeholder="Search task..." />
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="active" type="button">Active</button>
+          <button class="filter-btn" data-filter="completed" type="button">Done</button>
+          <button class="filter-btn" data-filter="today" type="button">Today</button>
+          <button class="filter-btn" data-filter="high" type="button">High</button>
+        </div>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+
+      <div id="emptyState" class="empty-state">
+        <h3>No tasks found</h3>
+        <p>Add a task and start organizing your day.</p>
+      </div>
+
+      <div class="bottom-actions">
+        <button id="clearCompletedBtn" type="button">Clear Completed</button>
+        <button id="completeAllBtn" type="button">Complete All</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
